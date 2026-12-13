@@ -9,6 +9,8 @@
 
 use crate::piop::spartan::SpartanField as _;
 use field::{Fp, Uint};
+#[cfg(feature = "age-verification")]
+pub mod age_verification;
 pub mod baby_bear_bitz;
 pub mod baby_bear_mul;
 pub mod u32_mul_relation;

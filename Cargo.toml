@@ -84,6 +84,9 @@ libc = "0.2" # getrusage: peak resident set of CLI sweep children
 # BitZ's Fiat–Shamir sponge and wide integer fold reconstruction.
 spongefish = { version = "0.7.4" }
 crypto-bigint = { version = "=0.7.5", default-features = false }
+# Native oracles of the age-verification relations (feature `age-verification`).
+p256 = { version = "0.13.2", features = ["ecdsa"], optional = true }
+sha2 = { version = "0.10", optional = true }
 
 [dev-dependencies]
 # Independent correctness oracles and excluded benchmark adapters only.
@@ -295,6 +298,8 @@ bench-peak-memory = []
 bench-internals = []
 # Composed SHA-256/P-256 arithmetization and its split Spartan adapter.
 ecdsa = ["circuit/full"]
+# Age verification (validUntil + mdoc age-over-18) relations and native oracles.
+age-verification = ["ecdsa", "dep:p256", "dep:sha2"]
 sha256-ecdsa-compare = ["span-metrics", "ecdsa", "parallel", "dep:spartan2"]
 # Enables the Plonky3 BabyBear/Goldilocks WHIR stack for the controlled PCS
 # comparison without adding it to normal library or benchmark builds.

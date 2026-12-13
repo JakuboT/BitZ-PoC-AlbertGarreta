@@ -298,7 +298,7 @@ fn structured_row_weights(
             let Some(slot) = word_scalars.get_mut(word) else {
                 return Err(ProtocolError::InvalidBitzParameters);
             };
-            *slot = scalar;
+            *slot = arith.add_canonical_u128(*slot, scalar);
             scalar = arith.mul_canonical_u128(scalar, &pow2_word);
         }
     }
